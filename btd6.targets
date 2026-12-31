@@ -1,9 +1,9 @@
 <Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
  <PropertyGroup>
    <!-- BloonsTD6 property - path to your BTD6 installation -->
-   <BloonsTD6>C:\Program Files (x86)\Steam\steamapps\common\BloonsTD6</BloonsTD6>
+   <BloonsTD6 Condition="'$(BloonsTD6)' == ''">C:\Program Files (x86)\Steam\steamapps\common\BloonsTD6</BloonsTD6>
    <Il2CppAssemblies>$(BloonsTD6)\MelonLoader\Il2CppAssemblies</Il2CppAssemblies>
-   <ManagedFolder>$(BloonsTD6)\MelonLoader\Managed</ManagedFolder>
+   <ManagedFolder>$(BloonsTD6)\MelonLoader\net6</ManagedFolder>
    <OutputFolder Condition="'$(OutputFolder)' == ''">Mods</OutputFolder>
  </PropertyGroup>
 
@@ -40,7 +40,6 @@
    <Reference Include="$(Il2CppAssemblies)\Unity.Addressables.dll" Private="false"/>
    <Reference Include="$(ManagedFolder)\UnityEngine.Il2CppAssetBundleManager.dll" Private="false"/>
    <Reference Include="$(ManagedFolder)\UnityEngine.Il2CppImageConversionManager.dll" Private="false"/>
-   <Reference Include="$(ManagedFolder)\ValueTupleBridge.dll" Private="false"/>
    <Reference Include="$(ManagedFolder)\Newtonsoft.Json.dll" Private="false"/>
    <Reference Include="$(BloonsTD6)\MelonLoader\net6\Il2CppInterop.Runtime.dll" Private="false"/>
  </ItemGroup>
